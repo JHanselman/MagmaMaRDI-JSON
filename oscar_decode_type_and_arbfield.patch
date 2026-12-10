@@ -1,0 +1,36 @@
+diff --git a/src/Serialization/Fields.jl b/src/Serialization/Fields.jl
+index f5b3d8484..ba5a875a0 100644
+--- a/src/Serialization/Fields.jl
++++ b/src/Serialization/Fields.jl
+@@ -339,7 +339,7 @@ function save_object(s::SerializerState, RR::ArbField)
+ end
+ 
+ function load_object(s::DeserializerState, ::Type{ArbField})
+-  prec = load_object(s, Int64, :precision)
++  prec = load_object(s, Int64)
+   return ArbField(prec)
+ end
+ 
+diff --git a/src/Serialization/main.jl b/src/Serialization/main.jl
+index 9803df1cc..54a96dd35 100644
+--- a/src/Serialization/main.jl
++++ b/src/Serialization/main.jl
+@@ -155,9 +155,15 @@ function decode_type(s::DeserializerState)
+ 
+   if :name in keys(s.obj)
+     if :_instance in keys(s.obj)
+-      return get(reverse_type_map[s.obj[:name]], s.obj[:_instance]) do
+-        unsupported_instance = s.obj[:_instance]
+-        error("unsupported instance '$unsupported_instance' for decoding")
++      # _instance is a hint of the system that wrote the file; fall back to
++      # the default type if the instance is unknown (e.g. written by Magma)
++      types = reverse_type_map[s.obj[:name]]
++      types isa AbstractDict || return types
++      return get(types, s.obj[:_instance]) do
++        get(types, "default") do
++          unsupported_instance = s.obj[:_instance]
++          error("unsupported instance '$unsupported_instance' for decoding")
++        end
+       end
+     else
+       return load_node(s, :name) do _

@@ -1,39 +1,34 @@
-intrinsic uuid4() -> MonStgElt
-{Generate a random uuid}
-  s:= RandomBits(128);
-  v := 0xFFFFFFFFFFFF0FFF3FFFFFFFFFFFFFFF;
-  v2 := 0x00000000000040008000000000000000;
-  s:= BitwiseAnd(s,v);
-  s:= BitwiseOr(s,v2);
-  hex := Sprintf("%h", s);
-  if #hex lt 34 then
-    d:= 34 - #hex;
-    hex := "0x" cat "0"^d cat hex[3..#hex];
-  end if;
-  //TODO: Pad with zeroes if needed
-  res := hex[3..10] cat "-" cat hex[11..14] cat "-" cat hex[15..18] cat "-" cat hex[19..22] cat "-" cat hex[23..34];
-  return res;
+// ---------------------------------------------------------------------------
+// UUID.m -- version 4 UUIDs (RFC 4122), written in lower case.
+// ---------------------------------------------------------------------------
+
+UUID_HEX := "0123456789abcdef";
+
+intrinsic MaRDIUUID4() -> MonStgElt
+{A random version 4 UUID.}
+  digits := [Random(0, 15) : i in [1..32]];
+  digits[13] := 4;                    // version
+  digits[17] := 8 + Random(0, 3);     // variant 10xx
+  hex := &cat [UUID_HEX[d + 1] : d in digits];
+  return Substring(hex, 1, 8) cat "-" cat Substring(hex, 9, 4) cat "-"
+       cat Substring(hex, 13, 4) cat "-" cat Substring(hex, 17, 4) cat "-"
+       cat Substring(hex, 21, 12);
 end intrinsic;
 
-intrinsic is_uuid(str::MonStgElt) -> BoolElt
-{Return whether a String is a UUID or not}
-  S := Split(str, "-");
-  if #S ne 5 then
+intrinsic MaRDIIsUUID(s::MonStgElt) -> BoolElt
+{Whether s has the shape of a UUID (8-4-4-4-12 hexadecimal digits). Upper and lower case are accepted.}
+  if #s ne 36 then
     return false;
   end if;
-  L := [8, 4, 4, 4, 12];
-  for i in [1..5] do
-    test, part, _ := Regexp("[A-Fa-f0-9]*", S[i]);
-    if #part ne L[i] then
+  for i in [1..36] do
+    c := s[i];
+    if i in {9, 14, 19, 24} then
+      if c ne "-" then
+        return false;
+      end if;
+    elif not (c in "0123456789abcdefABCDEF") then
       return false;
     end if;
   end for;
-  if S[3][1] ne "4" then
-    return false;
-  end if;
-  if not (S[4][1] in "89abAB") then
-    return false;
-  end if;
-  
   return true;
 end intrinsic;

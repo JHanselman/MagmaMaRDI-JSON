@@ -1,0 +1,1 @@
+{"_ns":{"Oscar":["https://github.com/oscar-system/Oscar.jl","1.8.0-DEV-2-27e11454892315677fc2172111d1090d65e338ad"]},"_type":{"name":"MPolyRingElem","params":"9ee99ed5-d49f-430b-b654-9e62f92cb591"},"data":[],"_refs":{"9ee99ed5-d49f-430b-b654-9e62f92cb591":{"_type":{"name":"MPolyRing","params":{"_type":"QQField"}},"data":{"symbols":["a","b","c"]}}}}

@@ -1,7 +1,12 @@
 {
-  Globals.m
+  Json.m
   UUID.m
-  Parser.m
-  Deserializer.m
-  Serializer.m
+  Core.m
+  Basic.m
+  Containers.m
+  Rings.m
+  Fields.m
+  Combinatorics.m
+  Groups.m
+  Init.m
 }

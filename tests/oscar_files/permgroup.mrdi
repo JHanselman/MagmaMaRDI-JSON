@@ -1,0 +1,1 @@
+{"_ns":{"Oscar":["https://github.com/oscar-system/Oscar.jl","1.8.0-DEV-2-27e11454892315677fc2172111d1090d65e338ad"]},"_type":"PermGroup","data":{"degree":"4","gens":[["2","3","4","1"],["2","1"]]},"attrs":{"order":{"_type":{"name":"ZZRingElem","params":{"_type":"ZZRing"}},"data":"24"},"is_perfect":{"_type":"Bool","data":false}},"id":"470d0450-03fd-459b-9997-345979e555d2"}

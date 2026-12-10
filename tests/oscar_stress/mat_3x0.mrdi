@@ -1,0 +1,1 @@
+{"_ns":{"Oscar":["https://github.com/oscar-system/Oscar.jl","1.8.0-DEV-2-27e11454892315677fc2172111d1090d65e338ad"]},"_type":{"name":"MatElem","params":"a6b37e5b-ee7b-464d-88dc-e86dc8ce07ce"},"data":[[],[],[]],"_refs":{"a6b37e5b-ee7b-464d-88dc-e86dc8ce07ce":{"_type":{"name":"MatSpace","params":{"_type":"ZZRing"}},"data":{"ncols":"0","nrows":"3"}}}}

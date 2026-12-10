@@ -1,0 +1,5 @@
+*.sig
+.DS_Store
+# written by the tests
+tests/magma_files*/
+tests/magma_stress*/

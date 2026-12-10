@@ -1,0 +1,1 @@
+{"_ns":{"Oscar":["https://github.com/oscar-system/Oscar.jl","1.8.0-DEV-2-27e11454892315677fc2172111d1090d65e338ad"]},"_type":{"name":"PolyRingElem","params":"c1b81169-5baf-4b1e-926b-95d00787e211"},"data":[["0","1"],["5000","-3"],["10000","1"]],"_refs":{"c1b81169-5baf-4b1e-926b-95d00787e211":{"_type":{"name":"PolyRing","params":{"_type":"QQField"}},"data":{"symbols":["x"]}}}}

@@ -1,0 +1,1 @@
+{"_ns":{"Oscar":["https://github.com/oscar-system/Oscar.jl","1.8.0-DEV-2-27e11454892315677fc2172111d1090d65e338ad"]},"_type":{"name":"FqFieldElem","params":"a0478c20-023d-441d-9d55-14173cbd4d66"},"data":"3","_refs":{"a0478c20-023d-441d-9d55-14173cbd4d66":{"_type":{"name":"FiniteField","_instance":"FqField"},"data":"7"}}}

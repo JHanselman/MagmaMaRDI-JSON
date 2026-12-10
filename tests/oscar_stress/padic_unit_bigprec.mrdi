@@ -1,0 +1,1 @@
+{"_ns":{"Oscar":["https://github.com/oscar-system/Oscar.jl","1.8.0-DEV-2-27e11454892315677fc2172111d1090d65e338ad"]},"_type":{"name":"PadicFieldElem","params":{"_type":"PadicField","data":{"prime":"2","precision":"200"}}},"data":"515377520732011331036461129765621272702107522001"}

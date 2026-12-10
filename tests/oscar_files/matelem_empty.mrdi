@@ -1,0 +1,1 @@
+{"_ns":{"Oscar":["https://github.com/oscar-system/Oscar.jl","1.8.0-DEV-2-27e11454892315677fc2172111d1090d65e338ad"]},"_type":{"name":"MatElem","params":"569911ed-0c94-4495-bd7c-165efc86f19a"},"data":[],"_refs":{"569911ed-0c94-4495-bd7c-165efc86f19a":{"_type":{"name":"MatSpace","params":{"_type":"QQField"}},"data":{"ncols":"3","nrows":"0"}}}}
