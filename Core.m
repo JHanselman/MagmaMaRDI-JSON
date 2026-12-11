@@ -1133,6 +1133,7 @@ end function;
 forward load_typed_object;
 forward load_type_and_params;
 forward LoadParams;
+forward IsTypeNode;
 
 // Whether a loaded type has parameters (false stands for "none")
 function HasParams(p)
